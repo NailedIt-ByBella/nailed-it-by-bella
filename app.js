@@ -80,7 +80,8 @@ onAuthStateChanged(auth,u=>{
  start(u);
 });
 
-function start(u){
+async function start(u){
+ try{await u.getIdToken(true)}catch{}
  me=u;manager=MANAGERS.map(x=>x.toLowerCase()).includes((u.email||'').toLowerCase());
  $('who').innerHTML=`<span>${esc(u.email)}</span>${manager?'<span class="badge">Manager</span>':''}<button type="button" class="ghost" id="out">Sign out</button>`;
  $('out').onclick=()=>signOut(auth);
@@ -129,6 +130,7 @@ $('to-sum').onclick=()=>{
 $('confirm').onclick=async()=>{
  const b=$('confirm');b.disabled=true;$('sum-err').textContent='Saving…';
  try{
+  try{await me.getIdToken(true)}catch{}
   if((await getDoc(doc(fs,'days',pick))).exists()){$('sum-err').textContent='';b.disabled=false;pick=null;$('date-err').textContent='Sorry, that day was just taken. Please pick another.';show('date');return}
   const code='NB-'+pick.slice(5).replace('-','')+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
   const batch=writeBatch(fs);
@@ -136,7 +138,8 @@ $('confirm').onclick=async()=>{
   batch.set(doc(fs,'bookings',pick),{ref:code,date:pick,uid:me.uid,email:me.email,loc:choice.loc,type:choice.type,ext:choice.ext,design:choice.design,art:choice.art,acc:choice.acc,total:choice.total,at:Date.now()});
   await batch.commit();
   $('done-ref').textContent=code;b.disabled=false;$('sum-err').textContent='';show('done');
- }catch(x){b.disabled=false;$('sum-err').textContent=x.code==='permission-denied'?'Sorry, that day is no longer free. Please go back and pick another.':"Couldn't save the booking. Please try again, or message us."}
+ }catch(x){b.disabled=false;let taken=false;try{taken=(await getDoc(doc(fs,'days',pick))).exists()}catch{}
+  $('sum-err').textContent=taken?'Sorry, that day is no longer free. Please go back and pick another.':x.code==='permission-denied'?"We couldn't confirm your account. Please sign out, sign back in, and try again.":"Couldn't save the booking. Please try again, or message us."}
 };
 
 /* customer's own bookings */
