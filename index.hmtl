@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nailed It by Bella</title>
+<meta name="description" content="Book gel, BIAB and polish nail sets with Nailed It by Bella in Sudbury and Braintree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--pink:#f8c8d8;--deep:#c2185b;--ink:#3a2530;--mute:#7d5f6c;--line:#f6bfd2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;color:var(--deep);line-height:1.15;margin:0 0 8px}
+h2{font-size:clamp(28px,6vw,40px)}
+p{margin:0 0 12px}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:10px 22px;background:var(--deep);color:#fff;font-weight:700}
+button.ghost{background:#fff;color:var(--deep);border:2px solid var(--deep)}
+button.link{background:none;color:var(--deep);padding:4px 0;min-height:44px;text-decoration:underline}
+button:focus-visible,input:focus-visible,.chip:focus-within{outline:3px solid var(--deep);outline-offset:2px}
+button[disabled]{opacity:.45;cursor:not-allowed}
+input[type=email],input[type=password]{width:100%;font-size:16px;min-height:50px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);margin-bottom:10px}
+label{display:block;margin-bottom:4px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.screen{display:none}.screen.on{display:block}
+.note{font-size:13px;color:var(--mute)}
+.err{color:var(--deep);min-height:24px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.cal,.card,.mine,.up,.empty,.mgr{border:2px solid var(--line);border-radius:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#fff;border-bottom:3px solid var(--pink);padding:10px 16px}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-family:Pacifico,cursive;font-size:24px;color:var(--deep);background:none;padding:0;min-height:44px}
+#who{font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#who button{min-height:40px;padding:4px 14px;font-size:14px}
+.badge{background:var(--deep);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
+</style>
+<header><div class="in"><button class="logo" id="home" type="button">Nailed It by Bella</button><span id="who"></span></div></header>
+
+<main class="wrap">
+
+<style>
+.hero{background:#fff;border:3px solid var(--pink);border-radius:32px;padding:28px 22px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.hero h1{font-size:clamp(34px,8vw,52px)}
+.hero svg{width:100%;height:auto;max-height:260px}
+@media(max-width:520px){.hero{grid-template-columns:1fr}.hero svg{max-height:180px}}
+</style>
+<section class="screen on" id="s-welcome">
+  <div class="hero">
+    <div>
+      <h1>Nailed It by Bella</h1>
+      <p>Gel, BIAB and polish sets in Sudbury and Braintree. Sign in or create an account to book.</p>
+      <div class="btns"><button type="button" data-go="signin">Sign in</button><button type="button" class="ghost" data-go="signup">Sign up</button></div>
+    </div>
+    <svg viewBox="0 0 220 220" aria-hidden="true">
+      <circle cx="110" cy="110" r="100" fill="#fdeef3"/>
+      <rect x="78" y="96" width="64" height="96" rx="18" fill="#f48fb1"/>
+      <rect x="86" y="104" width="14" height="70" rx="7" fill="#fff" opacity=".55"/>
+      <rect x="94" y="62" width="32" height="38" rx="6" fill="#c2185b"/>
+      <rect x="100" y="22" width="20" height="44" rx="8" fill="#3a2530"/>
+      <circle cx="170" cy="70" r="7" fill="#f48fb1"/><circle cx="52" cy="150" r="5" fill="#c2185b"/>
+      <path d="M48 64l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#c2185b"/>
+      <path d="M172 140l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f48fb1"/>
+    </svg>
+  </div>
+</section>
+
+<section class="screen" id="s-signup">
+  <h2>Create your account</h2>
+  <p>Enter your email and choose a password. We'll email you a link to verify it's you.</p>
+  <form id="f-signup">
+    <label for="su-email">Email address</label><input id="su-email" type="email" autocomplete="email" required placeholder="you@example.com">
+    <label for="su-pass">Password (at least 6 characters)</label><input id="su-pass" type="password" autocomplete="new-password" minlength="6" required>
+    <p class="note">We only use your email for your account and bookings. Read our <a href="privacy.html" style="color:var(--deep)">privacy notice</a>.</p>
+    <p class="err" id="su-err"></p><button type="submit">Sign up</button>
+  </form>
+  <p class="note" style="margin-top:16px">Already have an account? <button type="button" class="link" data-go="signin">Sign in</button></p>
+</section>
+
+<section class="screen" id="s-signin">
+  <h2>Welcome back</h2>
+  <form id="f-signin">
+    <label for="si-email">Email address</label><input id="si-email" type="email" autocomplete="email" required placeholder="you@example.com">
+    <label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="current-password" required>
+    <p class="err" id="si-err"></p><button type="submit">Sign in</button>
+  </form>
+  <p class="note" style="margin-top:16px"><button type="button" class="link" id="forgot">Forgot your password?</button></p>
+  <p class="note">New here? <button type="button" class="link" data-go="signup">Sign up</button></p>
+</section>
+
+<section class="screen" id="s-verify">
+  <h2>Check your email</h2>
+  <p>We've sent a verification link to <strong id="v-email"></strong>. Open it, then come back here and tap Continue.</p>
+  <p class="note">Can't see it? Check your junk or spam folder.</p>
+  <p class="err" id="v-err"></p>
+  <div class="btns"><button type="button" id="v-go">Continue</button><button type="button" class="ghost" id="v-resend">Resend email</button></div>
+</section>
+
+<style>
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.tile{border-radius:28px;min-height:130px;padding:18px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;font-size:19px;background:var(--pink);color:var(--ink)}
+.tile:first-child{background:var(--deep);color:#fff}
+.tile small{font-weight:600;font-size:14px;opacity:.85}
+.mine{margin-top:22px;padding:14px 18px}
+.mine ul{margin:6px 0 0;padding-left:18px}
+.mgr{margin-top:22px;padding:18px}
+.mgr h3{margin:0 0 4px;font-size:20px;color:var(--deep)}
+.mgr h4{margin:20px 0 8px}
+.bk{border-top:2px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bk p{margin:0}
+.bk button{min-height:44px;padding:6px 16px}
+</style>
+<section class="screen" id="s-menu">
+  <h2>Hi lovely!</h2>
+  <p>What would you like to do?</p>
+  <div class="menu">
+    <button type="button" class="tile" data-go="book">Book nail set<small>Pick your set and a free day</small></button>
+    <button type="button" class="tile" data-go="gallery">View gallery<small>See Bella's work</small></button>
+    <button type="button" class="tile" data-go="calendar">See calendar<small>Free and filled days</small></button>
+    <button type="button" class="tile" data-go="prices">See prices<small>Full price list</small></button>
+  </div>
+  <div class="mine" id="mine" hidden><strong>Your bookings</strong><ul id="mine-list"></ul></div>
+  <div class="mgr" id="mgr" hidden>
+    <h3>Manager tools</h3>
+    <p class="note">Only managers can see this part.</p>
+    <div class="btns"><button type="button" data-go="gallery">Upload photos</button><button type="button" class="ghost" data-go="calendar">Close or open days</button></div>
+    <h4>Upcoming bookings</h4>
+    <div id="mgr-list"><p class="note">Loading…</p></div>
+  </div>
+</section>
+
+<style>
+.step{margin:22px 0}
+.step h3{margin:0 0 10px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;margin:0}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:block;min-height:48px;padding:11px 18px;border-radius:999px;border:2px solid var(--line);background:#fff}
+.chip input:checked+span{background:var(--pink);border-color:var(--deep)}
+.chip em{font-style:normal;color:var(--mute);font-size:14px}
+.total{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.total b{font-size:22px;color:var(--deep)}
+</style>
+<section class="screen" id="s-book">
+  <h2>Book a nail set</h2>
+  <form id="f-book"></form>
+  <div class="total"><span>Estimated total <b id="tot">£0.00</b></span><button type="button" id="to-date" disabled>Choose a day</button></div>
+</section>
+
+<style>
+.cal{padding:16px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-head strong{font-size:19px}
+.cal-head button{min-height:44px;min-width:44px;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font-size:13px;text-align:center;color:var(--mute)}
+.day{min-height:46px;padding:0;border-radius:14px;font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--line)}
+.day.free{border-color:var(--deep)}
+.day.full{background:var(--deep);color:#fff;border-color:var(--deep)}
+.day.block{background:var(--line);color:var(--mute);text-decoration:line-through}
+.day.off{opacity:.3;background:transparent;border-color:transparent}
+.day.sel{outline:3px solid var(--ink);outline-offset:1px}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px}
+.key i{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px;border:2px solid var(--deep)}
+</style>
+<section class="screen" id="s-date">
+  <h2>Pick your day</h2>
+  <p>Pink-outlined days are free. Filled days are already booked.</p>
+  <div class="cal" id="cal-book"></div>
+  <p class="err" id="date-err"></p>
+  <div class="btns"><button type="button" class="ghost" data-go="book">Back</button><button type="button" id="to-sum" disabled>Next</button></div>
+</section>
+
+<style>
+.card{padding:20px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+.card dt{color:var(--mute)}
+.card dd{margin:0}
+.phones{display:grid;gap:12px;margin:16px 0}
+.phone{background:var(--pink);border-radius:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.phone a{font-size:22px;color:var(--deep);font-weight:700;text-decoration:none}
+.ref{font-size:24px;color:var(--deep);letter-spacing:.04em}
+</style>
+<section class="screen" id="s-sum">
+  <h2>You're all set!</h2>
+  <p>Check your booking below, then confirm it.</p>
+  <div class="card"><dl id="sum-list"></dl></div>
+  <p style="margin-top:14px">There's no payment online. <strong>You pay in person at your appointment.</strong></p>
+  <p class="err" id="sum-err"></p>
+  <div class="btns"><button type="button" class="ghost" data-go="date">Back</button><button type="button" id="confirm">Confirm booking</button></div>
+</section>
+
+<section class="screen" id="s-done">
+  <h2>All done!</h2>
+  <p>Your booking reference is <strong class="ref" id="done-ref"></strong></p>
+  <p>Please message one of these numbers with your reference and we'll get it all sorted. Payment is in person on the day.</p>
+  <div class="phones" id="phones"></div>
+  <button type="button" data-go="menu">Back to menu</button>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.ph{position:relative}
+.ph>button{padding:0;border-radius:18px;overflow:hidden;aspect-ratio:1;background:var(--pink);width:100%;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .del{position:absolute;top:6px;right:6px;min-height:36px;padding:4px 12px;font-size:13px}
+.up{padding:14px 18px;margin-top:10px}
+.empty{padding:28px;text-align:center;color:var(--mute);grid-column:1/-1}
+</style>
+<section class="screen" id="s-gallery">
+  <h2>Gallery</h2>
+  <p>Tap a photo to open it. Pinch, scroll or use + and − to zoom.</p>
+  <div class="up" id="up" hidden><label for="up-in"><strong>Add photos</strong> (only managers see this)</label><input type="file" id="up-in" accept="image/*" multiple style="margin-top:8px"><p class="err" id="up-msg"></p></div>
+  <div class="gal" id="gal"><div class="empty">Loading photos…</div></div>
+</section>
+
+<section class="screen" id="s-calendar">
+  <h2>Calendar</h2>
+  <p>Availability from 14 December 2026 to 14 December 2027.</p>
+  <div class="cal" id="cal-view"></div>
+  <div class="card" id="admin-day" hidden style="margin-top:14px"></div>
+</section>
+
+<style>
+.prices{list-style:none;padding:0;margin:12px 0 0;border-radius:24px;overflow:hidden;border:2px solid var(--line)}
+.prices li{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;background:#fff;border-bottom:2px solid var(--line)}
+.prices li:last-child{border-bottom:0}
+.prices b{color:var(--deep);font-size:19px}
+.prices small{display:block;color:var(--mute);font-size:14px}
+</style>
+<section class="screen" id="s-prices">
+  <h2>Prices</h2>
+  <ul class="prices" id="price-list"></ul>
+  <p class="note" style="margin-top:12px">All payments are made in person.</p>
+</section>
+
+<style>
+.back{margin-top:24px}
+#lb{position:fixed;inset:0;background:rgba(20,8,14,.94);display:none;z-index:9;touch-action:none}
+#lb.on{display:block}
+#lb img{position:absolute;top:50%;left:50%;max-width:94vw;max-height:84vh;transform-origin:center;user-select:none;-webkit-user-drag:none}
+#lb .bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:14px;flex-wrap:wrap}
+#lb .bar button,#lb .x{min-width:52px;background:#fff;color:#c2185b}
+#lb .x{position:absolute;top:12px;right:12px}
+</style>
+<div class="back" id="backrow" hidden><button type="button" class="ghost" data-go="menu">Back to menu</button></div>
+<p class="err" id="sys"></p>
+</main>
+<footer style="text-align:center;padding:8px 16px 32px;font-size:14px"><a href="privacy.html" style="color:var(--deep)">Privacy notice</a></footer>
+
+<div id="lb" role="dialog" aria-label="Photo viewer"><img id="lb-img" alt="Nail set photo"><button type="button" class="x" id="lb-x" aria-label="Close">✕</button><div class="bar"><button type="button" id="lb-prev" aria-label="Previous photo">‹</button><button type="button" id="lb-out" aria-label="Zoom out">−</button><button type="button" id="lb-in" aria-label="Zoom in">+</button><button type="button" id="lb-next" aria-label="Next photo">›</button></div></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
+
